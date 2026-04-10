@@ -1,0 +1,41 @@
+from kivy.app import App
+from kivy.uix.boxlayout import BoxLayout
+from kivy.uix.slider import Slider
+from kivy.uix.button import Button
+from kivy.core.audio import SoundLoader
+
+class DJApp(App):
+    def build(self):
+        layout = BoxLayout(orientation='vertical')
+
+        self.sound = SoundLoader.load('music.mp3')
+
+        play_btn = Button(text='Play')
+        play_btn.bind(on_press=self.play_music)
+
+        stop_btn = Button(text='Stop')
+        stop_btn.bind(on_press=self.stop_music)
+
+        self.volume = Slider(min=0, max=1, value=0.5)
+        self.volume.bind(value=self.change_volume)
+
+        layout.add_widget(play_btn)
+        layout.add_widget(stop_btn)
+        layout.add_widget(self.volume)
+
+        return layout
+
+    def play_music(self, instance):
+        if self.sound:
+            self.sound.play()
+
+    def stop_music(self, instance):
+        if self.sound:
+            self.sound.stop()
+
+    def change_volume(self, instance, value):
+        if self.sound:
+            self.sound.volume = value
+
+if __name__ == '__main__':
+    DJApp().run()
